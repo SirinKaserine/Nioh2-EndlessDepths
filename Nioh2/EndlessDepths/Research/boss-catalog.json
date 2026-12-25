@@ -1,0 +1,289 @@
+[
+  {
+    "id": 4321,
+    "placement": 13292,
+    "character": 417584,
+    "name_id": 6663902,
+    "name": "马头鬼"
+  },
+  {
+    "id": 5570,
+    "placement": 10219,
+    "character": 407849,
+    "name_id": 4526001,
+    "name": "烟烟罗"
+  },
+  {
+    "id": 8995,
+    "placement": 10361,
+    "character": 509823,
+    "name_id": 7147569,
+    "name": "夜刀神"
+  },
+  {
+    "id": 1580,
+    "placement": 11544,
+    "character": 938259,
+    "name_id": 5851486,
+    "name": "镰鼬"
+  },
+  {
+    "id": 2124,
+    "placement": 10045,
+    "character": 880916,
+    "name_id": 4484465,
+    "name": "祟枭"
+  },
+  {
+    "id": 4969,
+    "placement": 17766,
+    "character": 912680,
+    "name_id": 6600682,
+    "name": "火车"
+  },
+  {
+    "id": 4885,
+    "placement": 16802,
+    "character": 989208,
+    "name_id": 6174962,
+    "name": "两面宿傩"
+  },
+  {
+    "id": 4156,
+    "placement": 17463,
+    "character": 556938,
+    "name_id": 6256306,
+    "name": "柴田胜家"
+  },
+  {
+    "id": 6158,
+    "placement": 19044,
+    "character": 84042,
+    "name_id": 6325467,
+    "name": "酒吞童子"
+  },
+  {
+    "id": 85,
+    "placement": 12986,
+    "character": 496029,
+    "name_id": 5008720,
+    "name": "大岳丸"
+  },
+  {
+    "id": 377,
+    "placement": 16986,
+    "character": 211693,
+    "name_id": 6362462,
+    "name": "土蜘蛛"
+  },
+  {
+    "id": 7654,
+    "placement": 11885,
+    "character": 873632,
+    "name_id": 4961541,
+    "name": "白虎"
+  },
+  {
+    "id": 8243,
+    "placement": 13361,
+    "character": 841869,
+    "name_id": 6377111,
+    "name": "黄泉雷神"
+  },
+  {
+    "id": 8588,
+    "placement": 19793,
+    "character": 194646,
+    "name_id": 6514929,
+    "name": "立乌帽子"
+  },
+  {
+    "id": 3095,
+    "placement": 19787,
+    "character": 868755,
+    "name_id": 5529567,
+    "name": "祸梦鬼"
+  },
+  {
+    "id": 7325,
+    "placement": 16307,
+    "character": 257268,
+    "name_id": 7980315,
+    "name": "怨灵鬼"
+  },
+  {
+    "id": 8256,
+    "placement": 14121,
+    "character": 630596,
+    "name_id": 6434505,
+    "name": "大蛤蟆"
+  },
+  {
+    "id": 3972,
+    "placement": 17937,
+    "character": 390057,
+    "name_id": 6248222,
+    "name": "夜枭"
+  },
+  {
+    "id": 4697,
+    "placement": 15801,
+    "character": 661251,
+    "name_id": 5731605,
+    "name": "牛头鬼"
+  },
+  {
+    "id": 3174,
+    "placement": 16590,
+    "character": 921520,
+    "name_id": 5408817,
+    "name": "真柄直隆"
+  },
+  {
+    "id": 889,
+    "placement": 14700,
+    "character": 666943,
+    "name_id": 6624981,
+    "name": "浅井长政"
+  },
+  {
+    "id": 8659,
+    "placement": 15037,
+    "character": 267188,
+    "name_id": 7443799,
+    "name": "蜂须贺小六"
+  },
+  {
+    "id": 1972,
+    "placement": 19398,
+    "character": 773536,
+    "name_id": 8140016,
+    "name": "藤吉郎"
+  },
+  {
+    "id": 4040,
+    "placement": 12071,
+    "character": 719097,
+    "name_id": 6560996,
+    "name": "果心居士"
+  },
+  {
+    "id": 6194,
+    "placement": 11162,
+    "character": 820583,
+    "name_id": 7266718,
+    "name": "弁庆"
+  },
+  {
+    "id": 1538,
+    "placement": 19443,
+    "character": 257396,
+    "name_id": 7681585,
+    "name": "源义经"
+  },
+  {
+    "id": 9463,
+    "placement": 17304,
+    "character": 584805,
+    "name_id": 5202454,
+    "name": "古代女天狗"
+  },
+  {
+    "id": 5691,
+    "placement": 17477,
+    "character": 593386,
+    "name_id": 4194737,
+    "name": "今川义元"
+  },
+  {
+    "id": 1369,
+    "placement": 10073,
+    "character": 960060,
+    "name_id": 7168224,
+    "name": "斋藤义龙"
+  },
+  {
+    "id": 8124,
+    "placement": 19824,
+    "character": 680342,
+    "name_id": 7385010,
+    "name": "前田利家"
+  },
+  {
+    "id": 5869,
+    "placement": 17329,
+    "character": 83844,
+    "name_id": 8140016,
+    "name": "藤吉郎"
+  },
+  {
+    "id": 479,
+    "placement": 16411,
+    "character": 897871,
+    "name_id": 5023409,
+    "name": "威廉"
+  },
+  {
+    "id": 7485,
+    "placement": 18751,
+    "character": 361473,
+    "name_id": 6732266,
+    "name": "源赖光"
+  },
+  {
+    "id": 833,
+    "placement": 19842,
+    "character": 232966,
+    "name_id": 6304498,
+    "name": "芦屋道满"
+  },
+  {
+    "id": 7070,
+    "placement": 11601,
+    "character": 795554,
+    "name_id": 6647857,
+    "name": "漆黑武士"
+  },
+  {
+    "id": 1391,
+    "placement": 13109,
+    "character": 179891,
+    "name_id": 7532728,
+    "name": "杂贺孙一"
+  },
+  {
+    "id": 3707,
+    "placement": 12616,
+    "character": 367005,
+    "name_id": 7950713,
+    "name": "斋藤利三"
+  },
+  {
+    "id": 7793,
+    "placement": 18878,
+    "character": 185835,
+    "name_id": 7192817,
+    "name": "松永久秀"
+  },
+  {
+    "id": 1806,
+    "placement": 15112,
+    "character": 368432,
+    "name_id": 4530437,
+    "name": "织田信长"
+  },
+  {
+    "id": 2829,
+    "placement": 13223,
+    "character": 600212,
+    "name_id": 8239582,
+    "name": "本多忠胜"
+  },
+  {
+    "id": 4954,
+    "placement": 12832,
+    "character": 557003,
+    "name_id": 7264497,
+    "name": "隼涟"
+  }
+]

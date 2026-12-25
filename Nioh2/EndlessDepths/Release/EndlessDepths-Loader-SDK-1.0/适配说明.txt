@@ -1,0 +1,159 @@
+﻿仁王 2 · 无尽自定义深层 | Loader 适配说明
+接入包 1.0  ·  Windows x64  ·  Steam 1.28.08
+
+给 dinput8 Loader 作者
+
+接入目标是让你的 Loader 在游戏数据就绪后启动原版 EndlessRuntime.dll 一次。
+无尽的单机、同行、战绩和 Boss 逻辑都在该 DLL 内，由无尽作者独立编译和发布。
+这份源码包供开发使用。实机测试还需要无尽 1.1.0 正式版或 1.2.0-preview.1 的完整运行文件。
+
+一、接到你现有的 Loader
+
+保留以下三个文件的相对位置，在你的 x64 C++17 工程里只编译第一个文件。
+
+    Adapter\EndlessDepthsLoader.cpp
+    Adapter\EndlessDepthsLoader.h
+    Source\autoload.hpp
+
+在你的 Loader 完成初始化、离开 DllMain 和加载器锁后，为无尽安排一条独立工作线程。
+如果你已有专用线程，可以直接调用 endless_depths::LoadOnWorker(nullptr)。
+如果你的插件系统按 Init / Update 分发，在一次性的 Init 里安排下面的工作即可。
+
+    #include "Adapter/EndlessDepthsLoader.h"
+
+    bool StartEndlessDepths() {
+        HANDLE worker = CreateThread(nullptr, 0, endless_depths::LoadOnWorker,
+                                     nullptr, 0, nullptr);
+        if (!worker) return false;
+        CloseHandle(worker);
+        return true;
+    }
+
+这里的 true 仅表示线程已创建。游戏线程、其他插件的初始化和 DirectInput 转发都应继续运行。
+工作线程每 250 毫秒检查一次就绪条件，沿用原加载器的等待逻辑，未设超时。
+在整个游戏进程期间保留承载适配器的模块。避免在渲染回调或每帧 Update 中反复调用。
+
+已有 dinput8 入口时，请将 Source\loader.cpp 留作参考。它自带 DllMain、DirectInput 转发、
+旧代理链和无尽启动逻辑。与适配器同时编入同一个 Loader 会造成入口或加载流程冲突。
+Example\adapter_test.cpp 只用于自测，其中的模拟导出也请排除在正式工程外。
+
+二、文件位置和加载时机
+
+以 nioh2.exe 所在目录为根，保留无尽发行包 Payload\EndlessDepths\Build 下的整套文件。
+
+    nioh2.exe
+    dinput8.dll                         由你的 Loader 提供
+    EndlessDepths\Build\
+        Autoload.ini                    启动开关
+        EndlessRuntime.dll              无尽核心，保留原文件名和位置
+        EndlessDepths.ini               玩家配置，升级时保留已有文件
+        unified-manifest.json           与核心配套的版本信息
+        BossLabels.exe                  无尽显示助手
+        CoopDisplay.exe                 同行显示助手
+
+已安装你的 Loader 时，可在干净测试目录里仅复制无尽发行包的 Payload\EndlessDepths 子树。
+同名用户配置需保留。两个显示助手都由核心自行管理。请将无尽目录排除在通用 DLL 自动扫描外，
+也不要再把无尽自带的 dinput8.dll 当作第二个代理装入。由同一入口负责启动即可。
+
+Example\Autoload.ini 为发行版原样配置。
+
+    [Autoload]
+    Enabled=1
+    Runtime=EndlessRuntime.dll
+
+缺少启动配置或 Enabled=0 时跳过加载。适配器示例只接受上述发行版的 DLL 文件名。
+路径以游戏主程序为准，启动器改变当前工作目录也能正常定位。
+适配器核对进程名、架构、PE 时间戳和映像大小。发包时安装器仍需核对完整的游戏文件。
+Steam 1.28.08 的 nioh2.exe 文件 SHA-256 为
+d8aedf1a5ba4d5bd5dc5cb84904c60988ad1574c06ed214d254fd0c673aa39a7
+
+Source\autoload.hpp 保留了原版数据就绪检查。需要等游戏管理对象、原生 Boss 表等就绪，
+也要赶在玩家进入深层选层界面前完成加载。表中的 41 是游戏原生条目数，扩展后的池子由核心管理。
+复用这段代码即可。若需要改成你自己的轮询机制，请保留所有就绪条件，并在成功后停止轮询。
+
+三、接口和返回值
+
+Adapter\EndlessDepthsLoader.h 中的 LoadOnWorker 是随包提供给宿主编译的函数。
+运行核心在 DLL_PROCESS_ATTACH 后异步启动。运行时无需查找 Init、Start 或 Update 导出，
+也不要对已运行的核心调用 FreeLibrary。切换核心版本需完整重启游戏。
+
+    LoadOnWorker 返回值
+    0  核心已映射，继续核对本次启动日志
+    1  主程序或版本不匹配
+    2  适配器已启动，或已检测到同名核心
+    3  缺少 Autoload.ini 或自动加载已关闭
+    4  Runtime 文件名不匹配或 DLL 缺失
+    5  加载后未找到目标模块，请看调试输出
+
+适配器使用 OutputDebugStringA，消息前缀为 [EndlessDepths]。
+原独立代理写入 EndlessDepths\Build\loader.log。两种路径最终均由运行核心写入
+EndlessDepths\Build\unified-events.ndjson。核对文件时间，找到本次启动的
+endless_runtime_active，才表示核心已完成初始化。若出现 signature_rejected、
+unified_coop_signature_rejected 或 hook_failed，请记录游戏版本、Loader 版本和加载顺序，
+并与无尽作者核对冲突点。请保留原有版本和签名检查。
+
+四、可选的菜单联动
+
+如果只做加载兼容，可跳过本节。已核对两个发行包的导出表。
+1.1.0 正式版没有以下两项导出，依然可以自动启动。1.2.0-preview.1 同时提供两项。
+使用已加载的核心句柄逐项查询，避免将可选接口写成静态导入。
+
+    HMODULE core = GetModuleHandleW(L"EndlessRuntime.dll");
+    auto api = endless_depths::QueryMenuApi(core);
+
+仅在游戏菜单线程、核心初始化完成后使用。未找到相应函数时禁用该项联动。
+
+    int WINAPI NMF_ApplySetting(const char* key, int value)
+
+当前仅接受 "Enabled" 和整数 0 或 1。返回 1 表示已应用，0 表示未就绪或参数无效，
+-2 表示当前同行状态禁止单边切换。只有返回 1 才确认新状态。
+该接口控制当前进程的玩法开关，原有 MOD 设置框架负责保存选择。
+如已装框架，请让框架管理 NiohModMenu\Config\endless-depths.ini 的 [Settings] Enabled。
+击破栏、字号及最高记录显示由框架管理。Autoload.ini 的 Enabled 负责下一次进程启动时是否加载核心。
+
+    BOOL WINAPI NMF_MapReloadAllowed()
+
+TRUE 表示从无尽状态看当前允许重载地图。FALSE 时延后操作。
+核心已加载但接口缺失时，建议在退出游戏后切换地图。
+
+Source\loader.cpp 的 EndlessLoaderVersion() 返回 0x010000，标识原独立代理。
+它不表示无尽核心版本。你自己的 Loader 无需仿造此导出。
+
+五、协作发布和联机
+
+无尽作者发布配套核心、清单和助手，你的 Loader 独立更新。请保持目录及接口约定，
+保留玩家配置、战绩和 EndlessDepths\Install 安装记录。联机校验包含核心 DLL 的文件指纹。
+同一房间请使用同一份发行版核心。重新编译、改写或重新封装 DLL 内容可能导致握手失败。
+仅重新压缩 ZIP、保持 DLL 内容相同即可保留该文件的指纹。
+
+现有一键安装器只会跳过已登记文件哈希的共享 dinput8.dll。自编译的 Loader 即使功能兼容，
+也需要单独验证安装、升级和卸载。请把计划发布的 Loader 版本、最终 dinput8.dll 的 SHA-256
+和初始化回调约定发给无尽作者，便于登记和联测。更换 Loader 构建后请同步新哈希。
+可在 PowerShell 中运行 Get-FileHash -Algorithm SHA256 -LiteralPath .\dinput8.dll
+
+如果玩家此前由无尽安装器接管了 dinput8.dll，请先协调升级迁移，再发布覆盖包。
+遇到旧安装记录冲突时，请保留当前 DLL 和备份。旧版“修复安装”可能恢复无尽自带的代理。
+本源码包不改动玩家安装记录，也不包含在线更新组件。
+
+六、编译和验收
+
+如需验证原始代理，使用 Windows x64、Zig 0.13.0。在命令提示符中切到解压目录，
+将 zig.exe 放在 PATH 上，或按实际位置设置 ZIG_EXE，再运行以下命令。
+
+    set "ZIG_EXE=C:\Tools\zig\zig.exe"
+    build_and_test.cmd
+
+脚本只在本目录的 out 下生成构建文件。Source\loader_test.cpp 核对独立代理的导出及
+系统 DirectInput8 创建。Example\adapter_test.cpp 核对非游戏进程跳过和菜单接口动态绑定。
+菜单导出使用测试替身，脚本无需启动游戏。接入现有工程时，Zig 和自测文件均可省略。
+
+建议实机核对以下四项。
+1. 单独运行你的 Loader，缺少无尽或 Enabled=0 时游戏和其他插件正常启动。
+2. 恢复 Enabled=1，冷启动后确认仅加载一份核心，日志出现 endless_runtime_active，
+   已通关深处 30 层的角色能看到 ∞ 和 31–35，键鼠与手柄操作正常。
+3. 双方用同一份核心进入常世同行，握手后确认 ∞，连续击败至少四名 Boss，核对双方下一只相同。
+4. 游戏退出后升级无尽，再核对 Loader 文件哈希、玩家预设和战绩，验证卸载只处理各自所属文件。
+
+源码范围
+Source 目录保留无尽独立代理、启动头文件及代理测试原文。Adapter 为本次接入示例。
+运行核心、玩法与联机实现、其他 Mod 工程、玩家数据和个人日志均由各自项目管理。

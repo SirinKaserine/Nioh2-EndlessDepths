@@ -1,0 +1,64 @@
+{
+  "schema": 1,
+  "id": "endless-depths",
+  "name": "无尽自定义深层",
+  "category": "gameplay",
+  "description": "扩展奈落狱深处，提供 31–35 层、无尽挑战和常世同行。",
+  "settings": [
+    {
+      "key": "Enabled",
+      "label": "启用无尽深层",
+      "description": "开启时可进入自定义深层与无尽挑战。关闭后已加载的敌人交由原版流程处理。同行队伍须在组队前切换。",
+      "values": [
+        "关",
+        "开"
+      ],
+      "default": 1,
+      "apply": "live"
+    },
+    {
+      "key": "Counter",
+      "label": "击破栏",
+      "description": "开启时显示当前 Boss 序号和本局总击破数。关闭时隐藏这两行。",
+      "values": [
+        "关",
+        "开"
+      ],
+      "default": 1,
+      "apply": "live"
+    },
+    {
+      "key": "CounterSize",
+      "type": "integer",
+      "label": "击破栏字号",
+      "description": "控制击破栏文字大小。调大后更容易看清，调小后遮挡更少。100 为默认大小。",
+      "min": 75,
+      "max": 150,
+      "step": 5,
+      "default": 100,
+      "apply": "live"
+    },
+    {
+      "key": "RoomBest",
+      "label": "本房最高",
+      "description": "开启时显示当前同行房间单轮最高击破数，关闭时隐藏该行。",
+      "values": [
+        "关",
+        "开"
+      ],
+      "default": 0,
+      "apply": "live"
+    },
+    {
+      "key": "AccountBest",
+      "label": "我的最高",
+      "description": "开启时显示联机账号或单机存档的最高击破记录，关闭时隐藏该行。",
+      "values": [
+        "关",
+        "开"
+      ],
+      "default": 0,
+      "apply": "live"
+    }
+  ]
+}

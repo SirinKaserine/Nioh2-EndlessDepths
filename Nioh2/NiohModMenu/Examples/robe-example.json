@@ -1,0 +1,10 @@
+{
+  "schema": 1, "id": "robe-example", "name": "旅装", "category": "character",
+  "description": "调整角色旅装的外观。",
+  "settings": [
+    {"key":"Enabled","label":"启用旅装","description":"切换角色旅装外观。","values":["关","开"],"default":1,"apply":"live"},
+    {"key":"Outline","label":"描边","description":"在角色轮廓绘制描边。","values":["关","开"],"default":0,"apply":"live"},
+    {"key":"Lighting","label":"光照强度","description":"调整衣料着色的光照强度百分比。","type":"integer","min":50,"max":150,"step":5,"default":100,"apply":"live"},
+    {"key":"Outfit","label":"衣装","description":"切换该 Mod 提供的衣装。","values":["冬装","夏装","礼装"],"default":0,"apply":"live"}
+  ]
+}

@@ -1,0 +1,22 @@
+将 UTF-8 清单放在游戏目录 NiohModMenu/Manifests，文件名为 id.json。框架读取已安装的清单。示例 robe-example.json 只供作者参考，安装器不会把示例列入玩家菜单。
+
+schema 为 1。id 和设置 key 使用英文字母、数字、下划线或短横线。分类可用 gameplay、loot、affix、stats、character、materials、weapon、map、graphics、ui 或 other。name 是左栏名称，description 是说明。设置数组中保留一个名为 Enabled 的二选一开关，索引 0 关闭、1 开启。它将固定显示为右侧第一项「启用此 Mod」。其他设置按作者给出的次序出现在该 Mod 的页面。
+
+values 使用从 0 起的整数索引。两个值画成开关，三个及以上使用左右选择。type 为 integer 时提供 min、max、step 和 default，范围须能被步长整除。apply 填 live。安装后新增清单，点击「重新读取」即可重新发现。运行组件仍由该 Mod 自身加载。
+
+原生 Mod 在常规初始化时使用 NiohModMenu.h 里的 NMF_Bind 注册回调，id 必须和清单一致。若框架尚未启动，在自己的初始化完成事件中重试。回调接收设置 key 和新值，把变更提交给自己的渲染或游戏逻辑，成功返回 1，拒绝返回 0。独立线程使用原子状态或已有锁传递设置。避免在回调中阻塞游戏线程。卸载组件前在同一游戏线程用 NMF_Bind(id,nullptr) 注销。
+
+持久化位置为 NiohModMenu/Config/<id>.ini 的 [Settings]。作者应在启动时读取已保存的值，缺省使用清单 default，包括 Enabled。运行时由菜单保存并通知。下面是一个回调示例，drawOutline 为 Mod 自己的布尔原子变量。
+
+    if (strcmp(key,"Outline")==0 && (value==0 || value==1)) {
+        drawOutline.store(value!=0);
+        return 1;
+    }
+
+3DMigoto 的纯外观包可使用 backend 值 3dmigoto。Mods/<id>/NiohModMenu.id 只写本包 id，单一入口须为 mod.ini，关闭时为 mod.ini.off。开关触发本机加载器的默认无修饰键 F10 配置重载。作者须先确认素材支持在当前场景重载，多个独立入口、仅切关时加载的碰撞或带游戏脚本的地图应提供自己的原生回调。请将地图包实测支持的切换时机写进简介。自定义热键或其他加载器请使用原生回调。
+
+character 与 materials 归入服装与外观素材。复制样貌模型由框架单独核对庵堂组件和导入记录。通用 INI 方案的目录格式见使用说明。
+
+直接导入独立模型的作者可以在已有设置清单中使用 category = model、backend = settings。仅当模型已由作者自己的运行组件注册到「复制样貌」时填写 copyAppearance，其中 entryId 为注册的自定义编号，renderer、vertices、indices 为游戏目录下实际安装的相对文件路径。框架核对这些文件后将设置归入「复制样貌模型」。例如：
+"copyAppearance": {"entryId": 1811939400, "renderer": "MyAppearance/Appearance.dll", "vertices": "MyAppearance/mesh.vb", "indices": "MyAppearance/mesh.ib"}
+按钮、实时应用及其他设置继续使用同一清单与回调。黄泉和 Lenko 的已有复制样貌版无需新增清单。
